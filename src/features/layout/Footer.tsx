@@ -247,9 +247,23 @@ export const Footer = () => {
               {t("footer.crafted", "Software hecho en Managua, Nicaragua")}
             </span>
           </div>
-          <div>
-            © {new Date().getFullYear()} NEXOL.{" "}
-            {t("footer.rights", "Todos los derechos reservados.")}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <a
+              href="/privacidad"
+              className="text-texto-azul hover:text-esmeralda-clara underline underline-offset-4 transition-colors"
+            >
+              Política de privacidad
+            </a>
+            <a
+              href="/eliminar-datos"
+              className="text-texto-azul hover:text-esmeralda-clara underline underline-offset-4 transition-colors"
+            >
+              Eliminar mis datos
+            </a>
+            <span>
+              © {new Date().getFullYear()} NEXOL.{" "}
+              {t("footer.rights", "Todos los derechos reservados.")}
+            </span>
           </div>
         </div>
       </div>

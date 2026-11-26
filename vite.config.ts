@@ -4,7 +4,49 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import fs from "fs";
 import { marked } from "marked";
-import { terminosRaw, privacidadRaw } from "./src/features/legal/legalContent";
+import { terminosRaw } from "./src/features/legal/legalContent";
+
+function staticLegalPages(): Plugin {
+  const staticRoutes: Record<string, string> = {
+    "/privacidad": "privacidad/index.html",
+    "/privacidad/": "privacidad/index.html",
+    "/eliminar-datos": "eliminar-datos/index.html",
+    "/eliminar-datos/": "eliminar-datos/index.html",
+  };
+
+  const createMiddleware =
+    (baseDir: string) =>
+    (
+      req: { url?: string },
+      res: {
+        statusCode: number;
+        setHeader: (name: string, value: string) => void;
+        end: (body: string) => void;
+      },
+      next: () => void,
+    ) => {
+      const pathname = req.url?.split("?")[0] ?? "";
+      const relFile = staticRoutes[pathname];
+      if (!relFile) return next();
+
+      const filePath = path.resolve(__dirname, baseDir, relFile);
+      if (!fs.existsSync(filePath)) return next();
+
+      res.statusCode = 200;
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.end(fs.readFileSync(filePath, "utf-8"));
+    };
+
+  return {
+    name: "static-legal-pages",
+    configureServer(server) {
+      server.middlewares.use(createMiddleware("public"));
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(createMiddleware("dist"));
+    },
+  };
+}
 
 function prerenderLegalPages(): Plugin {
   return {
@@ -24,13 +66,6 @@ function prerenderLegalPages(): Plugin {
           title: "Términos y Condiciones | NEXOL",
           description:
             "Términos y condiciones regulan el uso del sitio web y los servicios de software y membresía de NEXOL.",
-        },
-        {
-          slug: "privacidad",
-          content: privacidadRaw,
-          title: "Política de Privacidad | NEXOL",
-          description:
-            "Política de privacidad y protección de datos personales de NEXOL y la plataforma TrackDeli.",
         },
       ];
 
@@ -62,7 +97,7 @@ function prerenderLegalPages(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), prerenderLegalPages()],
+  plugins: [react(), tailwindcss(), staticLegalPages(), prerenderLegalPages()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

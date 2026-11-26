@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eliminar mis datos de NEXOL POS | NEXOL</title>
+    <meta
+      name="description"
+      content="Cómo solicitar la eliminación de un usuario o de un negocio completo en NEXOL POS, verificación, plazos y borrado de datos en el teléfono."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F4E1DE" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://www.nexolsoft.com/eliminar-datos" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --rosa-niebla: #f4e1de;
+        --azul-tinta: #1d2b5c;
+        --azul-profundo: #141e42;
+        --azul-footer-bar: #101735;
+        --esmeralda: #00a060;
+        --esmeralda-oscura: #007a48;
+        --esmeralda-clara: #3dd68c;
+        --texto-secundario: #33406b;
+        --texto-secundario-muted: #4a5578;
+        --texto-azul: #e6d3d0;
+        --texto-azul-muted: #d9c5c2;
+        --blanco: #ffffff;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--rosa-niebla);
+        color: var(--azul-tinta);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--rosa-niebla);
+        color: var(--azul-tinta);
+        font-family: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: var(--esmeralda-oscura);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        color: var(--azul-tinta);
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--esmeralda-oscura);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-left: clamp(16px, 4vw, 48px);
+        padding-right: clamp(16px, 4vw, 48px);
+      }
+
+      /* Top bar */
+      .topbar {
+        background-color: var(--rosa-niebla);
+        border-bottom: 1px solid rgba(29, 43, 92, 0.16);
+      }
+
+      .topbar-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: var(--texto-secundario-muted);
+      }
+
+      .topbar-wa {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--azul-tinta);
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .topbar-wa:hover {
+        color: var(--esmeralda-oscura);
+        text-decoration: underline;
+      }
+
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background-color: var(--esmeralda);
+        flex-shrink: 0;
+      }
+
+      /* Header */
+      .site-header {
+        background-color: rgba(244, 225, 222, 0.94);
+        border-bottom: 1px solid rgba(29, 43, 92, 0.16);
+      }
+
+      .header-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+
+      .brand {
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        font-weight: 800;
+        font-size: 26px;
+        letter-spacing: -0.04em;
+        color: var(--azul-tinta);
+        text-decoration: none;
+        line-height: 1;
+      }
+
+      .brand-dot {
+        color: var(--esmeralda);
+      }
+
+      .header-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 20px;
+      }
+
+      .header-link {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--azul-tinta);
+        text-decoration: none;
+      }
+
+      .header-link:hover {
+        color: var(--esmeralda-oscura);
+      }
+
+      /* Main document */
+      .doc-main {
+        flex: 1 0 auto;
+        width: 100%;
+        padding-top: clamp(32px, 5vw, 64px);
+        padding-bottom: clamp(48px, 7vw, 88px);
+      }
+
+      .doc-card {
+        width: 100%;
+        max-width: 820px;
+        margin: 0 auto;
+        background-color: var(--blanco);
+        border: 1px solid rgba(29, 43, 92, 0.14);
+        border-radius: 24px;
+        padding: clamp(24px, 5vw, 56px);
+        overflow-wrap: break-word;
+      }
+
+      .doc-eyebrow {
+        margin: 0 0 12px;
+        font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--esmeralda-oscura);
+        letter-spacing: 0.04em;
+      }
+
+      .doc-card h1 {
+        margin: 0 0 12px;
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        font-weight: 800;
+        font-size: clamp(28px, 5vw, 44px);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        color: var(--azul-tinta);
+      }
+
+      .doc-updated {
+        margin: 0 0 32px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid rgba(29, 43, 92, 0.14);
+        font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+        color: var(--texto-secundario-muted);
+      }
+
+      .doc-card section {
+        margin-top: 28px;
+      }
+
+      .doc-card section:first-of-type {
+        margin-top: 0;
+      }
+
+      .doc-card h2 {
+        margin: 0 0 10px;
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: clamp(20px, 2.8vw, 24px);
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+        color: var(--azul-tinta);
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .doc-card h2::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background-color: var(--esmeralda);
+        flex-shrink: 0;
+        transform: translateY(-2px);
+      }
+
+      .doc-card p {
+        margin: 0 0 14px;
+        font-size: 16px;
+        line-height: 1.72;
+        color: var(--texto-secundario);
+      }
+
+      .doc-card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .doc-card ul {
+        margin: 0 0 14px;
+        padding-left: 22px;
+        color: var(--texto-secundario);
+      }
+
+      .doc-card li {
+        margin-bottom: 10px;
+        font-size: 16px;
+        line-height: 1.68;
+      }
+
+      .doc-card li:last-child {
+        margin-bottom: 0;
+      }
+
+      .doc-card strong {
+        color: var(--azul-tinta);
+        font-weight: 600;
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: var(--azul-profundo);
+        color: var(--rosa-niebla);
+      }
+
+      .footer-top {
+        padding-top: 36px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid rgba(244, 225, 222, 0.15);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .footer-brand {
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        font-weight: 800;
+        font-size: 26px;
+        letter-spacing: -0.04em;
+        color: var(--rosa-niebla);
+        text-decoration: none;
+        line-height: 1;
+      }
+
+      .footer-brand-dot {
+        color: var(--esmeralda-clara);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 24px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .footer-links a {
+        font-size: 14px;
+        color: var(--texto-azul);
+        text-decoration: none;
+      }
+
+      .footer-links a:hover,
+      .footer-links a[aria-current="page"] {
+        color: var(--esmeralda-clara);
+        text-decoration: underline;
+      }
+
+      .footer-bottom {
+        background-color: var(--azul-footer-bar);
+        padding-top: 20px;
+        padding-bottom: 20px;
+      }
+
+      .footer-bottom-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: var(--texto-azul-muted);
+      }
+
+      .footer-location {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .footer-location .dot {
+        background-color: var(--esmeralda-clara);
+      }
+
+      .footer-legal-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 18px;
+      }
+
+      .footer-legal-links a {
+        color: var(--texto-azul);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .footer-legal-links a:hover {
+        color: var(--esmeralda-clara);
+      }
+
+      @media (min-width: 768px) {
+        .doc-card p,
+        .doc-card li {
+          font-size: 17px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar" role="region" aria-label="Ubicación y contacto">
+      <div class="container topbar-inner">
+        <span>Software hecho en Managua, Nicaragua</span>
+        <a
+          class="topbar-wa"
+          href="https://wa.me/50587140989"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="dot" aria-hidden="true"></span>
+          <span>WhatsApp +505 8714 0989</span>
+        </a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="NEXOL, volver al inicio">
+          nexol<span class="brand-dot">.</span>
+        </a>
+        <nav class="header-nav" aria-label="Navegación legal">
+          <a class="header-link" href="/privacidad">Política de privacidad</a>
+          <a class="header-link" href="/">← Volver al inicio</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="doc-main">
+      <div class="container">
+        <article class="doc-card">
+          <p class="doc-eyebrow">NEXOL POS · Documentación legal</p>
+          <h1>Eliminar mis datos de NEXOL POS</h1>
+          <p class="doc-updated">Última actualización: 26 de noviembre de 2026</p>
+
+          <section>
+            <h2>Qué se puede solicitar</h2>
+            <ul>
+              <li>
+                <strong>Eliminar mi usuario.</strong> Se elimina o desactiva la
+                cuenta de una persona del personal (nombre, correo, teléfono y
+                acceso).
+              </li>
+              <li>
+                <strong>Eliminar el negocio completo.</strong> Se eliminan el
+                negocio y todos sus datos: usuarios, clientes, productos, ventas,
+                compras, inventario y configuración. Esta opción no se puede
+                deshacer.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Cómo solicitarlo</h2>
+            <p>
+              Escribir por WhatsApp al
+              <a
+                href="https://wa.me/50587140989"
+                target="_blank"
+                rel="noopener noreferrer"
+                >+505 8714 0989</a
+              >
+              e indicar:
+            </p>
+            <ul>
+              <li>el nombre del negocio;</li>
+              <li>el correo con el que se inicia sesión;</li>
+              <li>
+                si se desea eliminar solo el usuario o el negocio completo.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Verificación</h2>
+            <p>
+              Para proteger la información, NEXOL confirma que quien solicita la
+              eliminación es el dueño o el encargado del negocio antes de borrar.
+              Puede pedir un dato adicional de verificación.
+            </p>
+          </section>
+
+          <section>
+            <h2>Plazo</h2>
+            <p>
+              La solicitud se atiende en un máximo de 30 días desde que se
+              confirma la identidad de quien la hace.
+            </p>
+          </section>
+
+          <section>
+            <h2>Qué se elimina y qué puede conservarse</h2>
+            <p>
+              Se eliminan los datos personales y los datos del negocio indicados
+              en la solicitud. Pueden conservarse únicamente los registros que
+              una ley o una obligación contable exijan guardar, y los que no
+              permitan identificar a una persona.
+            </p>
+          </section>
+
+          <section>
+            <h2>Datos en el teléfono</h2>
+            <p>
+              Para borrar lo que está guardado en el teléfono, se puede usar
+              "Desvincular este teléfono" dentro de la aplicación (menú Más) o
+              desinstalar la aplicación.
+            </p>
+          </section>
+
+          <section>
+            <h2>Más información</h2>
+            <p>
+              Ver la <a href="/privacidad">Política de privacidad</a>.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <a class="footer-brand" href="/" aria-label="NEXOL, ir al inicio">
+          nexol<span class="footer-brand-dot">.</span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/privacidad">Política de privacidad</a></li>
+          <li>
+            <a href="/eliminar-datos" aria-current="page">Eliminar mis datos</a>
+          </li>
+          <li>
+            <a
+              href="https://wa.me/50587140989"
+              target="_blank"
+              rel="noopener noreferrer"
+              >WhatsApp +505 8714 0989</a
+            >
+          </li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <div class="footer-location">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Software hecho en Managua, Nicaragua</span>
+          </div>
+          <div class="footer-legal-links">
+            <a href="/privacidad">Política de privacidad</a>
+            <a href="/eliminar-datos">Eliminar mis datos</a>
+            <span>© 2026 NEXOL. Todos los derechos reservados.</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

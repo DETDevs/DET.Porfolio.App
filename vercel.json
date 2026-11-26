@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/privacidad",
+      "destination": "/privacidad/index.html"
+    },
+    {
+      "source": "/eliminar-datos",
+      "destination": "/eliminar-datos/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
