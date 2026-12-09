@@ -39,19 +39,44 @@ const WEB_MAINTENANCE_PRICE = 30;
 
 const POS_SHOWCASE_IMAGES = [
   {
-    src: "/assets/project/pos/caja_POS.png",
-    title: "Toma de órdenes y comprobantes",
-    desc: "Interfaz ágil con soporte para múltiples métodos de pago y cálculo de vuelto.",
+    src: "/assets/project/pos/nexol-pos-punto-de-venta.webp",
+    title: "Punto de venta (Windows)",
+    desc: "Interfaz ágil con catálogo, selector de sucursal y cobro rápido.",
+    alt: "Pantalla de punto de venta de NEXOL POS en escritorio para Windows con catálogo de productos y orden activa",
+    width: 2880,
+    height: 1800,
   },
   {
-    src: "/assets/project/pos/historial_POS.png",
-    title: "Control de caja y auditoría",
-    desc: "Registro detallado de transacciones, cierres de turno y movimientos de efectivo.",
+    src: "/assets/project/pos/nexol-pos-cierre-ciego.webp",
+    title: "Cierre de caja ciego",
+    desc: "Conteo físico por billetes, monedas y vouchers al cerrar el turno.",
+    alt: "Ventana de cierre de caja ciego en NEXOL POS con conteo físico por billetes, monedas y vouchers",
+    width: 2048,
+    height: 1400,
   },
   {
-    src: "/assets/project/DulcesMomentos/project.png",
-    title: "Catálogo e inventario real",
-    desc: "Organización por categorías con búsqueda instantánea y control de existencias.",
+    src: "/assets/project/pos/nexol-pos-traslados.webp",
+    title: "Traslados entre sucursales",
+    desc: "Envío y recepción de inventario entre locales con seguimiento en tiempo real.",
+    alt: "Panel web de NEXOL POS mostrando traslados de inventario entre sucursales",
+    width: 2880,
+    height: 1800,
+  },
+  {
+    src: "/assets/project/pos/nexol-pos-lotes-inventario.webp",
+    title: "Lotes y vencimientos",
+    desc: "Alertas de vencimiento, trazabilidad por lote y control de existencias.",
+    alt: "Panel web de NEXOL POS con alertas de vencimiento y control de lotes",
+    width: 2880,
+    height: 1800,
+  },
+  {
+    src: "/assets/project/pos/nexol-pos-reportes-oscuro.webp",
+    title: "Reportes en modo oscuro",
+    desc: "Panel web de ventas, ganancias y distribución por método de pago.",
+    alt: "Panel web de reportes de NEXOL POS en modo oscuro",
+    width: 2880,
+    height: 1800,
   },
 ];
 
@@ -469,11 +494,15 @@ export const Pricing = () => {
                     </div>
 
                     {/* Captura principal */}
-                    <div className="relative rounded-[14px] overflow-hidden border border-azul-tinta/15 aspect-[16/10] bg-azul-profundo">
+                    <div className="relative rounded-[14px] overflow-hidden border border-azul-tinta/15 aspect-[16/10] bg-azul-profundo flex items-center justify-center">
                       <img
                         src={POS_SHOWCASE_IMAGES[selectedPosImage].src}
-                        alt={POS_SHOWCASE_IMAGES[selectedPosImage].title}
-                        className="w-full h-full object-cover object-top"
+                        alt={POS_SHOWCASE_IMAGES[selectedPosImage].alt}
+                        width={POS_SHOWCASE_IMAGES[selectedPosImage].width}
+                        height={POS_SHOWCASE_IMAGES[selectedPosImage].height}
+                        loading={selectedPosImage === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                        className="w-full h-full object-contain"
                       />
                       <button
                         type="button"
@@ -499,14 +528,14 @@ export const Pricing = () => {
                     </div>
 
                     {/* Miniaturas */}
-                    <div className="grid grid-cols-3 gap-2 pt-1">
+                    <div className="grid grid-cols-5 gap-1.5 pt-1">
                       {POS_SHOWCASE_IMAGES.map((item, idx) => (
                         <button
                           key={idx}
                           type="button"
                           onClick={() => setSelectedPosImage(idx)}
                           aria-label={`Ver captura de ${item.title}`}
-                          className={`rounded-[10px] overflow-hidden transition-all p-0.5 bg-rosa-niebla cursor-pointer ${
+                          className={`rounded-[8px] overflow-hidden transition-all p-0.5 bg-rosa-niebla cursor-pointer ${
                             selectedPosImage === idx
                               ? "border-2 border-azul-tinta opacity-100"
                               : "border border-transparent opacity-65 hover:opacity-100"
@@ -514,8 +543,12 @@ export const Pricing = () => {
                         >
                           <img
                             src={item.src}
-                            alt={item.title}
-                            className="w-full aspect-[16/10] object-cover rounded-[7px]"
+                            alt={item.alt}
+                            width={item.width}
+                            height={item.height}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full aspect-[16/10] object-cover object-top rounded-[6px]"
                           />
                         </button>
                       ))}
