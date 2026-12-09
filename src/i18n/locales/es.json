@@ -161,8 +161,8 @@
       },
       {
         "title": "NEXOL POS",
-        "category": "Punto de Venta",
-        "description": "Sistema de escritorio con Electron para gestión integral de caja, inventarios y ventas: pagos mixtos y en dólares, cierre de caja ciego, devoluciones con autorización del encargado, compras a proveedores, y soporte nativo para impresoras térmicas ESC/POS y cajón de dinero."
+        "category": "Punto de venta",
+        "description": "Punto de venta para negocios en Nicaragua con escritorio para Windows, panel web y control de varias sucursales. Centralizá ventas, inventario, caja y equipo desde un solo sistema."
       },
       {
         "title": "Dulces Momentos POS",

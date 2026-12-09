@@ -46,10 +46,11 @@ const PROJECT_SOLUTIONS: Record<number, string[]> = {
     "Navegación sincronizada y liquidación clara de entregas.",
   ],
   3: [
-    "Pagos mixtos y en dólares en una misma venta.",
-    "Cierre de caja ciego, con faltantes y sobrantes.",
-    "Devoluciones con autorización del encargado.",
-    "Impresora térmica y cajón de dinero conectados.",
+    "Multi-sucursal con traslados de inventario entre locales.",
+    "Inventario con kárdex de movimientos y control de lotes.",
+    "Roles y permisos por persona (dueño, encargado y cajero).",
+    "Cierre de caja ciego con conteo físico de efectivo y vouchers.",
+    "Modo oscuro en el panel web y la aplicación de escritorio.",
   ],
   4: [
     "Cobro ágil en mostrador con pagos mixtos y en dólares.",
@@ -68,8 +69,51 @@ const PROJECT_SOLUTIONS: Record<number, string[]> = {
   ],
 };
 
+const GALLERY_MEDIA_META: Record<
+  string,
+  { caption: string; alt: string; width: number; height: number }
+> = {
+  "nexol-pos-punto-de-venta": {
+    caption: "Punto de venta (Windows)",
+    alt: "Pantalla de punto de venta de NEXOL POS en escritorio para Windows con catálogo de productos, selector de sucursal y orden activa",
+    width: 2880,
+    height: 1800,
+  },
+  "nexol-pos-cierre-ciego": {
+    caption: "Cierre de caja ciego",
+    alt: "Ventana de cierre de caja ciego en NEXOL POS con conteo físico de billetes, monedas y vouchers por turno",
+    width: 2048,
+    height: 1400,
+  },
+  "nexol-pos-traslados": {
+    caption: "Traslados entre sucursales",
+    alt: "Panel web de NEXOL POS mostrando traslados de inventario entre sucursales con estado en tránsito y recibido",
+    width: 2880,
+    height: 1800,
+  },
+  "nexol-pos-lotes-inventario": {
+    caption: "Lotes y vencimientos",
+    alt: "Panel web de NEXOL POS con alertas de vencimiento, trazabilidad por lote y regularización de inventario",
+    width: 2880,
+    height: 1800,
+  },
+  "nexol-pos-reportes-oscuro": {
+    caption: "Reportes en modo oscuro",
+    alt: "Panel web de reportes y analítica de NEXOL POS en modo oscuro con ventas cobradas, ticket promedio y métodos de pago",
+    width: 2880,
+    height: 1800,
+  },
+};
+
+function getMediaKey(src: string): string {
+  return src.split("/").pop()?.replace(/\.[^/.]+$/, "").toLowerCase() || "";
+}
+
 function getFriendlyCaption(src: string, index: number, total: number): string {
-  const parts = src.split("/").pop()?.replace(/\.[^/.]+$/, "").split("_") || [];
+  const key = getMediaKey(src);
+  if (GALLERY_MEDIA_META[key]) return GALLERY_MEDIA_META[key].caption;
+
+  const parts = key.split("_");
   const baseName = parts[0] || `Captura ${index + 1}`;
   const titles: Record<string, string> = {
     dash: "Panel principal",
@@ -85,7 +129,18 @@ function getFriendlyCaption(src: string, index: number, total: number): string {
     login: "Autenticación segura",
     project: "Vista general",
   };
-  return titles[baseName.toLowerCase()] || `Vista ${index + 1} de ${total}`;
+  return titles[baseName] || `Vista ${index + 1} de ${total}`;
+}
+
+function getImageMeta(src: string, projectTitle: string, index: number) {
+  const meta = GALLERY_MEDIA_META[getMediaKey(src)];
+  if (meta) return meta;
+  return {
+    caption: `Captura ${index + 1}`,
+    alt: `${projectTitle} — Captura ${index + 1}`,
+    width: 1600,
+    height: 1000,
+  };
 }
 
 function getProjectPreviewImage(project: Project): string | null {
@@ -534,8 +589,11 @@ export const Projects = () => {
                   <img
                     key={proj.id}
                     src={previewSrc}
-                    alt=""
+                    alt={getImageMeta(previewSrc, proj.title, 0).alt}
+                    width={getImageMeta(previewSrc, proj.title, 0).width}
+                    height={getImageMeta(previewSrc, proj.title, 0).height}
                     loading="lazy"
+                    decoding="async"
                     className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-200 ${
                       isCurrent ? "opacity-100" : "opacity-0"
                     }`}
@@ -628,7 +686,29 @@ export const Projects = () => {
                     <>
                       <img
                         src={selectedProject.gallery[mainImageIndex]}
-                        alt={`${selectedProject.title} — Captura ${mainImageIndex + 1}`}
+                        alt={
+                          getImageMeta(
+                            selectedProject.gallery[mainImageIndex],
+                            selectedProject.title,
+                            mainImageIndex,
+                          ).alt
+                        }
+                        width={
+                          getImageMeta(
+                            selectedProject.gallery[mainImageIndex],
+                            selectedProject.title,
+                            mainImageIndex,
+                          ).width
+                        }
+                        height={
+                          getImageMeta(
+                            selectedProject.gallery[mainImageIndex],
+                            selectedProject.title,
+                            mainImageIndex,
+                          ).height
+                        }
+                        loading={mainImageIndex === 0 ? "eager" : "lazy"}
+                        decoding="async"
                         className="w-full h-full object-contain cursor-pointer"
                         onClick={() => setIsFullscreen(true)}
                       />
@@ -665,15 +745,26 @@ export const Projects = () => {
                 {/* Miniaturas en botones (solo las que hay, sin cajas vacías) */}
                 {selectedProject.gallery &&
                   selectedProject.gallery.length > 1 && (
-                    <div className="grid grid-cols-6 gap-2 pt-1">
+                    <div
+                      className={`grid gap-2 pt-1 ${
+                        selectedProject.gallery.length <= 5
+                          ? "grid-cols-5"
+                          : "grid-cols-6"
+                      }`}
+                    >
                       {selectedProject.gallery.map((thumb, tIdx) => {
                         const isCurrent = mainImageIndex === tIdx;
+                        const thumbMeta = getImageMeta(
+                          thumb,
+                          selectedProject.title,
+                          tIdx,
+                        );
                         return (
                           <button
                             key={tIdx}
                             type="button"
                             onClick={() => setMainImageIndex(tIdx)}
-                            aria-label={`Captura ${tIdx + 1}`}
+                            aria-label={`Ver ${thumbMeta.caption}`}
                             aria-current={isCurrent ? "true" : undefined}
                             className={`relative aspect-[16/10] rounded-[8px] overflow-hidden cursor-pointer p-0 transition-all ${
                               isCurrent
@@ -683,8 +774,12 @@ export const Projects = () => {
                           >
                             <img
                               src={thumb}
-                              alt=""
-                              className="w-full h-full object-cover"
+                              alt={thumbMeta.alt}
+                              width={thumbMeta.width}
+                              height={thumbMeta.height}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-cover object-top"
                             />
                           </button>
                         );
@@ -852,7 +947,27 @@ export const Projects = () => {
               >
                 <img
                   src={selectedProject.gallery[mainImageIndex]}
-                  alt={`${selectedProject.title} pantalla completa`}
+                  alt={`${
+                    getImageMeta(
+                      selectedProject.gallery[mainImageIndex],
+                      selectedProject.title,
+                      mainImageIndex,
+                    ).alt
+                  } (pantalla completa)`}
+                  width={
+                    getImageMeta(
+                      selectedProject.gallery[mainImageIndex],
+                      selectedProject.title,
+                      mainImageIndex,
+                    ).width
+                  }
+                  height={
+                    getImageMeta(
+                      selectedProject.gallery[mainImageIndex],
+                      selectedProject.title,
+                      mainImageIndex,
+                    ).height
+                  }
                   className="relative max-w-[95vw] max-h-[90vh] object-contain rounded-xl border border-blanco/20"
                   onClick={(e) => e.stopPropagation()}
                 />

@@ -161,8 +161,8 @@
       },
       {
         "title": "NEXOL POS",
-        "category": "Point of Sale",
-        "description": "Electron desktop application for complete cash drawer, inventory, and sales management: split and USD payments, blind cash drawer closeout, manager-authorized returns, supplier purchases, and native support for ESC/POS thermal printers and cash drawers."
+        "category": "Point of sale",
+        "description": "Point of sale for businesses in Nicaragua with a Windows desktop app, web dashboard, and multi-branch control. Manage sales, inventory, cash shifts, and staff from one system."
       },
       {
         "title": "Bakery POS System",
